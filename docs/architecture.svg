@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1090" viewBox="0 0 1500 1090" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<text x="30" y="34" font-size="20" font-weight="bold">Yoobee Fion: DCE04.2 architecture (AWS ap-southeast-2)</text>
+<rect x="30" y="60" width="220" height="70" rx="8" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<text x="140.0" y="91.0" text-anchor="middle" font-size="14" font-weight="bold">Users</text>
+<text x="140.0" y="109.0" text-anchor="middle" font-size="12" font-weight="normal">browser</text>
+<rect x="330" y="60" width="250" height="70" rx="8" fill="#eaf2fb" stroke="#333" stroke-width="1.6"/>
+<text x="455.0" y="91.0" text-anchor="middle" font-size="14" font-weight="bold">Azure Entra ID</text>
+<text x="455.0" y="109.0" text-anchor="middle" font-size="12" font-weight="normal">SAML app, groups, MFA policy</text>
+<rect x="680" y="60" width="260" height="70" rx="8" fill="#fdf0e1" stroke="#333" stroke-width="1.6"/>
+<text x="810.0" y="91.0" text-anchor="middle" font-size="14" font-weight="bold">IAM SAML provider</text>
+<text x="810.0" y="109.0" text-anchor="middle" font-size="12" font-weight="normal">DevOpsEngineer / ReadOnlyAuditor</text>
+<polyline points="250,95 330,95" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="265" y="88" font-size="12" fill="#222">sign in</text>
+<polyline points="580,95 680,95" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="610" y="88" font-size="12" fill="#222">SAML</text>
+<rect x="1180" y="60" width="290" height="70" rx="8" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<text x="1325.0" y="91.0" text-anchor="middle" font-size="14" font-weight="bold">Developer</text>
+<text x="1325.0" y="109.0" text-anchor="middle" font-size="12" font-weight="normal">git push / terraform apply</text>
+<rect x="30" y="170" width="1440" height="890" rx="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<text x="42" y="192" font-size="14" font-weight="bold" fill="#c26a00">AWS account</text>
+<rect x="60" y="210" width="840" height="590" rx="10" fill="none" stroke="#2d7d32" stroke-width="2"/>
+<text x="72" y="232" font-size="14" font-weight="bold" fill="#2d7d32">VPC 10.0.0.0/16</text>
+<rect x="350" y="235" width="260" height="48" rx="8" fill="#eaf6ea" stroke="#333" stroke-width="1.6"/>
+<text x="480.0" y="264.0" text-anchor="middle" font-size="14" font-weight="bold">Internet Gateway</text>
+<rect x="640" y="235" width="240" height="48" rx="8" fill="#eaf6ea" stroke="#333" stroke-width="1.6"/>
+<text x="760.0" y="255.0" text-anchor="middle" font-size="14" font-weight="bold">Public route table</text>
+<text x="760.0" y="273.0" text-anchor="middle" font-size="12" font-weight="normal">0.0.0.0/0 to IGW</text>
+<rect x="80" y="310" width="390" height="470" rx="10" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="92" y="332" font-size="14" font-weight="bold" fill="#1f6fb2">Public subnet 10.0.1.0/24 (AZ a)</text>
+<rect x="490" y="310" width="390" height="470" rx="10" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="502" y="332" font-size="14" font-weight="bold" fill="#1f6fb2">Public subnet 10.0.2.0/24 (AZ b)</text>
+<rect x="120" y="355" width="720" height="62" rx="8" fill="#f1ecfa" stroke="#333" stroke-width="1.6"/>
+<text x="480.0" y="382.0" text-anchor="middle" font-size="14" font-weight="bold">Frontend ALB (ALB-SG: 80, 443)</text>
+<text x="480.0" y="400.0" text-anchor="middle" font-size="12" font-weight="normal">HTTP redirects to HTTPS; blue and green target groups</text>
+<rect x="120" y="450" width="320" height="62" rx="8" fill="#fdf0e1" stroke="#333" stroke-width="1.6"/>
+<text x="280.0" y="477.0" text-anchor="middle" font-size="14" font-weight="bold">Frontend Fargate task</text>
+<text x="280.0" y="495.0" text-anchor="middle" font-size="12" font-weight="normal">ECS-SG: 3000 from ALB-SG</text>
+<rect x="520" y="450" width="320" height="62" rx="8" fill="#fdf0e1" stroke="#333" stroke-width="1.6"/>
+<text x="680.0" y="477.0" text-anchor="middle" font-size="14" font-weight="bold">Frontend Fargate task</text>
+<text x="680.0" y="495.0" text-anchor="middle" font-size="12" font-weight="normal">ECS-SG: 3000 from ALB-SG</text>
+<rect x="120" y="555" width="720" height="62" rx="8" fill="#f1ecfa" stroke="#333" stroke-width="1.6"/>
+<text x="480.0" y="582.0" text-anchor="middle" font-size="14" font-weight="bold">Backend ALB (ALB-SG: 80, 443)</text>
+<text x="480.0" y="600.0" text-anchor="middle" font-size="12" font-weight="normal">HTTP redirects to HTTPS; blue and green target groups</text>
+<rect x="120" y="650" width="320" height="62" rx="8" fill="#fdf0e1" stroke="#333" stroke-width="1.6"/>
+<text x="280.0" y="677.0" text-anchor="middle" font-size="14" font-weight="bold">Backend Fargate task</text>
+<text x="280.0" y="695.0" text-anchor="middle" font-size="12" font-weight="normal">ECS-SG: 3000 from ALB-SG</text>
+<rect x="520" y="650" width="320" height="62" rx="8" fill="#fdf0e1" stroke="#333" stroke-width="1.6"/>
+<text x="680.0" y="677.0" text-anchor="middle" font-size="14" font-weight="bold">Backend Fargate task</text>
+<text x="680.0" y="695.0" text-anchor="middle" font-size="12" font-weight="normal">ECS-SG: 3000 from ALB-SG</text>
+<text x="480" y="748" text-anchor="middle" font-size="13">One ECS cluster, two services, 2 to 4 tasks each</text>
+<polyline points="200,130 200,150 420,150 420,355" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="428" y="190" font-size="12" fill="#222">HTTPS</text>
+<polyline points="420,150 890,150 890,586 840,586" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="700" y="143" font-size="12" fill="#222">HTTPS</text>
+<polyline points="280,417 280,450" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="680,417 680,450" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="280,617 280,650" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="680,617 680,650" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="80" y="840" width="190" height="66" rx="8" fill="#eaf2fb" stroke="#333" stroke-width="1.6"/>
+<text x="175.0" y="869.0" text-anchor="middle" font-size="14" font-weight="bold">DynamoDB</text>
+<text x="175.0" y="887.0" text-anchor="middle" font-size="12" font-weight="normal">transactions table</text>
+<rect x="290" y="840" width="190" height="66" rx="8" fill="#eaf6ea" stroke="#333" stroke-width="1.6"/>
+<text x="385.0" y="869.0" text-anchor="middle" font-size="14" font-weight="bold">S3</text>
+<text x="385.0" y="887.0" text-anchor="middle" font-size="12" font-weight="normal">app assets bucket</text>
+<rect x="500" y="840" width="170" height="66" rx="8" fill="#fdf0e1" stroke="#333" stroke-width="1.6"/>
+<text x="585.0" y="869.0" text-anchor="middle" font-size="14" font-weight="bold">ECR</text>
+<text x="585.0" y="887.0" text-anchor="middle" font-size="12" font-weight="normal">2 repositories</text>
+<rect x="690" y="840" width="210" height="66" rx="8" fill="#f1ecfa" stroke="#333" stroke-width="1.6"/>
+<text x="795.0" y="869.0" text-anchor="middle" font-size="14" font-weight="bold">CloudWatch</text>
+<text x="795.0" y="887.0" text-anchor="middle" font-size="12" font-weight="normal">logs, 4 alarms, dashboard</text>
+<rect x="690" y="960" width="210" height="66" rx="8" fill="#f1ecfa" stroke="#333" stroke-width="1.6"/>
+<text x="795.0" y="989.0" text-anchor="middle" font-size="14" font-weight="bold">SNS topic</text>
+<text x="795.0" y="1007.0" text-anchor="middle" font-size="12" font-weight="normal">email alerts</text>
+<rect x="500" y="960" width="170" height="66" rx="8" fill="#f1ecfa" stroke="#333" stroke-width="1.6"/>
+<text x="585.0" y="989.0" text-anchor="middle" font-size="14" font-weight="bold">Auto Scaling</text>
+<text x="585.0" y="1007.0" text-anchor="middle" font-size="12" font-weight="normal">4 step policies</text>
+<polyline points="175,780 175,840" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="182" y="830" font-size="12" fill="#222">backend</text>
+<polyline points="385,780 385,840" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="392" y="830" font-size="12" fill="#222">backend</text>
+<polyline points="585,840 585,800" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="593" y="825" font-size="12" fill="#222">image pull</text>
+<polyline points="795,800 795,840" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="803" y="825" font-size="12" fill="#222">metrics, logs</text>
+<polyline points="795,906 795,960" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="803" y="948" font-size="12" fill="#222">alarms</text>
+<polyline points="690,890 680,890 680,993 670,993" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="620" y="952" font-size="12" fill="#222">alarms</text>
+<polyline points="500,993 40,993 40,740 60,740" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="150" y="983" font-size="12" fill="#222">changes desired count</text>
+<rect x="940" y="210" width="500" height="590" rx="10" fill="none" stroke="#5b3fa0" stroke-width="2"/>
+<text x="952" y="232" font-size="14" font-weight="bold" fill="#5b3fa0">CI/CD</text>
+<rect x="1040" y="250" width="300" height="60" rx="8" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<text x="1190.0" y="276.0" text-anchor="middle" font-size="14" font-weight="bold">GitHub repository</text>
+<text x="1190.0" y="294.0" text-anchor="middle" font-size="12" font-weight="normal">CodeStar connection</text>
+<rect x="1040" y="350" width="300" height="60" rx="8" fill="#f1ecfa" stroke="#333" stroke-width="1.6"/>
+<text x="1190.0" y="376.0" text-anchor="middle" font-size="14" font-weight="bold">CodePipeline</text>
+<text x="1190.0" y="394.0" text-anchor="middle" font-size="12" font-weight="normal">Source, Build, Deploy</text>
+<rect x="970" y="460" width="210" height="60" rx="8" fill="#f1ecfa" stroke="#333" stroke-width="1.6"/>
+<text x="1075.0" y="486.0" text-anchor="middle" font-size="14" font-weight="bold">CodeBuild frontend</text>
+<text x="1075.0" y="504.0" text-anchor="middle" font-size="12" font-weight="normal">docker build and push</text>
+<rect x="1200" y="460" width="210" height="60" rx="8" fill="#f1ecfa" stroke="#333" stroke-width="1.6"/>
+<text x="1305.0" y="486.0" text-anchor="middle" font-size="14" font-weight="bold">CodeBuild backend</text>
+<text x="1305.0" y="504.0" text-anchor="middle" font-size="12" font-weight="normal">docker build and push</text>
+<rect x="970" y="580" width="210" height="60" rx="8" fill="#f1ecfa" stroke="#333" stroke-width="1.6"/>
+<text x="1075.0" y="606.0" text-anchor="middle" font-size="14" font-weight="bold">CodeDeploy frontend</text>
+<text x="1075.0" y="624.0" text-anchor="middle" font-size="12" font-weight="normal">blue/green</text>
+<rect x="1200" y="580" width="210" height="60" rx="8" fill="#f1ecfa" stroke="#333" stroke-width="1.6"/>
+<text x="1305.0" y="606.0" text-anchor="middle" font-size="14" font-weight="bold">CodeDeploy backend</text>
+<text x="1305.0" y="624.0" text-anchor="middle" font-size="12" font-weight="normal">blue/green</text>
+<rect x="1040" y="700" width="300" height="60" rx="8" fill="#eaf6ea" stroke="#333" stroke-width="1.6"/>
+<text x="1190.0" y="726.0" text-anchor="middle" font-size="14" font-weight="bold">S3</text>
+<text x="1190.0" y="744.0" text-anchor="middle" font-size="12" font-weight="normal">pipeline artifacts bucket</text>
+<polyline points="1325,130 1325,250" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1333" y="160" font-size="12" fill="#222">push</text>
+<polyline points="1190,310 1190,350" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1130,410 1075,460" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1250,410 1305,460" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1075,520 1075,580" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1305,520 1305,580" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1340,380 1425,380 1425,730 1340,730" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1350" y="372" font-size="12" fill="#222">artifacts</text>
+<polyline points="1075,640 1075,670 900,670" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="915" y="662" font-size="12" fill="#222">new task set</text>
+<polyline points="970,490 920,490 920,924 585,924 585,906" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="600" y="919" font-size="12" fill="#222">push image</text>
+<polyline points="965,800 965,993 900,993" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="910" y="1015" font-size="12" fill="#222">failed pipeline or deploy (EventBridge)</text>
+<rect x="990" y="850" width="190" height="66" rx="8" fill="#eaf6ea" stroke="#333" stroke-width="1.6"/>
+<text x="1085.0" y="879.0" text-anchor="middle" font-size="14" font-weight="bold">S3</text>
+<text x="1085.0" y="897.0" text-anchor="middle" font-size="12" font-weight="normal">Terraform state</text>
+<rect x="1220" y="850" width="190" height="66" rx="8" fill="#eaf2fb" stroke="#333" stroke-width="1.6"/>
+<text x="1315.0" y="879.0" text-anchor="middle" font-size="14" font-weight="bold">DynamoDB</text>
+<text x="1315.0" y="897.0" text-anchor="middle" font-size="12" font-weight="normal">state lock</text>
+<polyline points="1455,130 1455,825 1315,825 1315,850" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="1330" y="818" font-size="12" fill="#222">state and lock</text>
+<polyline points="1315,825 1085,825 1085,850" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="940" y="1045" font-size="12">IAM roles: ECS execution and task, CodeBuild, CodeDeploy, CodePipeline</text>
+</svg>
