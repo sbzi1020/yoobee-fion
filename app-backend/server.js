@@ -52,7 +52,7 @@ async function handle(req, res) {
     return send(res, 200, { content: await out.Body.transformToString() });
   }
 
-  if (url.pathname === "/") return send(res, 200, { service: "backend", release: "version 1", task: os.hostname() });
+  if (url.pathname === "/") return send(res, 200, { service: "backend", release: "version 2", task: os.hostname() });
 
   return send(res, 404, { error: "not found" });
 }
