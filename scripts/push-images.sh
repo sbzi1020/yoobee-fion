@@ -9,6 +9,6 @@ aws ecr get-login-password --region "$REGION" | docker login --username AWS --pa
 
 for app in frontend backend; do
   # Fargate is x86, my Mac is not
-  docker build --platform linux/amd64 --provenance=false -t "$REGISTRY/yoobee-fion-$app:v1" "app-$app"
+  docker build --platform linux/amd64 -t "$REGISTRY/yoobee-fion-$app:v1" "app-$app"
   docker push "$REGISTRY/yoobee-fion-$app:v1"
 done
