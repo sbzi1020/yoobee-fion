@@ -19,9 +19,12 @@ jobs:
   images:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         app: [frontend, backend]
     steps:
       - uses: actions/checkout@v4
+      # public ECR rate-limits GitHub runners, so use Docker Hub here
+      - run: sed -i 's#public.ecr.aws/docker/library/##' app-${{ matrix.app }}/Dockerfile
       - run: docker build -t app app-${{ matrix.app }}
       - run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL app
